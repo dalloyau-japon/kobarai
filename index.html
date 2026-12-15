@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小払い申請</title>
+<!--
+  小払い申請アプリの「入口のページ」（2026-12-15 うにちゃん作）
+  - ホーム画面のアイコン（B3）と名前を、スマホに教えるためだけのページ。申請のデータはここを通らない。
+  - アイコンから開くと（URL に ?go=1 が付く）、すぐにアプリ（GAS）へ飛ぶ。
+  - アプリの URL を変えるときは、下の APP_URL だけを直す。
+-->
+<script>
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxSLkspBwBitLCtXwcni8xSnl1yB8KMm31MfvF4ZNMewvQ_AgH531PtV6cW4sujIIuq/exec';
+  if (/[?&]go=1(&|$)/.test(location.search)) location.replace(APP_URL);
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="小払い申請">
+<meta name="theme-color" content="#C9637E">
+<style>
+  body { margin: 0; font-family: -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif; color: #3a2a2e; background: #fbf3f5; line-height: 1.7; }
+  header { background: #C9637E; color: #fff; text-align: center; padding: 24px 16px 20px; }
+  header img { width: 88px; height: 88px; border-radius: 20px; display: block; margin: 0 auto 8px; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+  main { max-width: 520px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border-radius: 14px; padding: 16px 18px; margin: 0 0 14px; border: 1px solid #f0d6dd; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; color: #9c3d57; }
+  ol { margin: 0; padding-left: 1.4em; }
+  li { margin: 4px 0; }
+  .open { display: block; text-align: center; background: #C9637E; color: #fff; text-decoration: none; font-size: 18px; font-weight: 600; padding: 14px; border-radius: 12px; margin: 6px 0 16px; }
+  .note { font-size: 13px; color: #7a6066; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon-180.png" alt="">
+  <h1>小払い申請</h1>
+</header>
+<main>
+  <a class="open" id="openApp" href="#">アプリを開く</a>
+
+  <div class="card" id="ios">
+    <h2>iPhone：ホーム画面にアイコンを置く</h2>
+    <ol>
+      <li>このページを <b>Safari</b> で開く</li>
+      <li>画面の下の <b>共有ボタン</b>（四角から上に矢印）を押す</li>
+      <li><b>「ホーム画面に追加」</b>を押す（見えないときは下へずらす）</li>
+      <li>右上の<b>「追加」</b>を押す</li>
+    </ol>
+  </div>
+
+  <div class="card" id="android">
+    <h2>Android：ホーム画面にアイコンを置く</h2>
+    <ol>
+      <li>このページを <b>Chrome</b> で開く</li>
+      <li>右上の <b>︙</b>（点が3つ）を押す</li>
+      <li><b>「ホーム画面に追加」</b>を押す</li>
+      <li><b>「追加」</b>を押す（「インストール」と出たら、それでもよい）</li>
+    </ol>
+  </div>
+
+  <p class="note">次からは、ホーム画面のピンクのアイコンを押すと、すぐにアプリが開きます。はじめの1回だけ、会社のメールアドレスに届くコードでログインしてください。</p>
+</main>
+<script>
+  document.getElementById('openApp').href = APP_URL;
+  // ホーム画面に追加したときに保存される URL に ?go=1 を付けておく（アイコンから開くと、すぐアプリへ飛ぶ）
+  try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  if (isIOS) document.getElementById('android').className += ' hide';
+  if (isAndroid) document.getElementById('ios').className += ' hide';
+</script>
+</body>
+</html>
